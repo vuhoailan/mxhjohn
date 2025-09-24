@@ -1,0 +1,1656 @@
+</style>
+</head>
+<body>
+    <!-- Modern Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showPage('feed')">WorkMatch</a>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active" onclick="showPage('feed')">Khám phá</a></li>
+                <li><a href="#" class="nav-link" onclick="showPage('trending')">🔥 Trending</a></li>
+                <li><a href="#" class="nav-link" onclick="showPage('companies')">Công ty</a></li>
+                <li><a href="#" class="nav-link" onclick="showPage('culture')">Văn hóa</a></li>
+                <li><a href="#" class="nav-link" onclick="showPage('saved')">💾 Đã lưu</a></li>
+                <li id="authBtn">
+                    <button class="btn btn-primary" onclick="showLoginModal()">Đăng nhập</button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main App -->
+    <div id="app">
+        <!-- Feed Page -->
+        <div id="feedPage" class="page">
+            <div class="main-container">
+                <!-- Hero Section -->
+                <div class="hero-section">
+                    <h1 class="hero-title">Khám phá văn hóa công ty qua video & stories</h1>
+                    <p class="hero-subtitle">Nơi doanh nghiệp kể câu chuyện của mình - Nơi ứng viên tìm thấy "the perfect match"</p>
+                    <div style="display: flex; gap: 1rem; justify-content: center;">
+                        <button class="btn btn-primary">🎬 Xem video giới thiệu</button>
+                        <button class="btn btn-glass">📖 Tìm hiểu thêm</button>
+                    </div>
+                </div>
+
+                <!-- Stories Section -->
+                <div class="stories-container">
+                    <div class="story-card add-story">
+                        <span style="font-size: 2rem">➕</span>
+                        <span style="font-size: 0.85rem; margin-top: 0.5rem">Tạo Story</span>
+                    </div>
+                    
+                    <div class="story-card" onclick="playStory('ceo-vision')">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&h=400&fit=crop" alt="CEO Story">
+                        <div class="story-overlay">
+                            <div class="story-company">
+                                <div class="story-avatar">AT</div>
+                                <div class="story-info">
+                                    <div class="story-name">CEO AlphaTech</div>
+                                    <div class="story-time">2 giờ trước</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="story-card" onclick="playStory('office-tour')">
+                        <video muted loop autoplay>
+                            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                        </video>
+                        <div class="story-overlay">
+                            <div class="story-company">
+                                <div class="story-avatar" style="background: linear-gradient(135deg, #10b981, #34d399)">HI</div>
+                                <div class="story-info">
+                                    <div class="story-name">Office Tour</div>
+                                    <div class="story-time">5 giờ trước</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="story-card" onclick="playStory('team-building')">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=300&h=400&fit=crop" alt="Team Building">
+                        <div class="story-overlay">
+                            <div class="story-company">
+                                <div class="story-avatar">TC</div>
+                                <div class="story-info">
+                                    <div class="story-name">Team Building</div>
+                                    <div class="story-time">1 ngày trước</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="story-card" onclick="playStory('employee-day')">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=300&h=400&fit=crop" alt="Employee Day">
+                        <div class="story-overlay">
+                            <div class="story-company">
+                                <div class="story-avatar" style="background: linear-gradient(135deg, #6366f1, #8b5cf6)">DX</div>
+                                <div class="story-info">
+                                    <div class="story-name">A Day at Work</div>
+                                    <div class="story-time">1 ngày trước</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="story-card" onclick="playStory('product-launch')">
+                        <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=300&h=400&fit=crop" alt="Product Launch">
+                        <div class="story-overlay">
+                            <div class="story-company">
+                                <div class="story-avatar" style="background: linear-gradient(135deg, #ef4444, #f87171)">PL</div>
+                                <div class="story-info">
+                                    <div class="story-name">Product Launch</div>
+                                    <div class="story-time">2 ngày trước</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feed Layout -->
+                <div class="feed-layout">
+                    <!-- Main Feed -->
+                    <div class="main-feed">
+                        <!-- CEO Vision Video Post -->
+                        <div class="feed-card">
+                            <div class="card-header">
+                                <div class="company-header">
+                                    <div class="company-avatar">AT</div>
+                                    <div class="company-info">
+                                        <h3>AlphaTech <span class="verified-badge">✓ Verified</span></h3>
+                                        <div class="company-meta">
+                                            <span>2 giờ trước</span>
+                                            <span>•</span>
+                                            <span>👁 15.2K views</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-glass">••• </button>
+                            </div>
+                            
+                            <span class="content-type-badge">🎬 CEO's Vision</span>
+                            
+                            <div class="video-container">
+                                <video poster="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=800&h=450&fit=crop" controls>
+                                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                            
+                            <div class="post-content">
+                                <h2 class="post-title">CEO chia sẻ: "Tầm nhìn 2025 - AI First Culture"</h2>
+                                <p class="post-description">
+                                    🚀 Trong video này, CEO Nguyễn Văn A chia sẻ về hành trình chuyển đổi văn hóa công ty theo hướng AI-first, 
+                                    cách chúng tôi xây dựng môi trường làm việc sáng tạo và trao quyền cho nhân viên. 
+                                    Đây không chỉ là công nghệ, mà là con người và văn hóa.
+                                </p>
+                                <div class="hashtags">
+                                    <span class="hashtag">#AIFirst</span>
+                                    <span class="hashtag">#InnovationCulture</span>
+                                    <span class="hashtag">#AlphaTech2025</span>
+                                    <span class="hashtag">#TechLeadership</span>
+                                </div>
+                            </div>
+                            
+                            <div class="post-actions">
+                                <button class="action-btn active">
+                                    <span>❤️</span> 1.2K
+                                </button>
+                                <button class="action-btn">
+                                    <span>💬</span> 89
+                                </button>
+                                <button class="action-btn">
+                                    <span>📤</span> Share
+                                </button>
+                                <button class="action-btn">
+                                    <span>🔖</span> Save
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Office Tour Virtual Reality -->
+                        <div class="feed-card">
+                            <div class="card-header">
+                                <div class="company-header">
+                                    <div class="company-avatar" style="background: linear-gradient(135deg, #10b981, #34d399)">HI</div>
+                                    <div class="company-info">
+                                        <h3>Harmony Inc. <span class="verified-badge">✓ Verified</span></h3>
+                                        <div class="company-meta">
+                                            <span>5 giờ trước</span>
+                                            <span>•</span>
+                                            <span>🎬 360° Video</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-glass">Follow</button>
+                            </div>
+                            
+                            <span class="content-type-badge">🏢 Office Tour 360°</span>
+                            
+                            <div class="video-container">
+                                <div class="video-overlay">
+                                    <div class="play-button">▶️</div>
+                                </div>
+                                <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800&h=450&fit=crop" alt="Office">
+                            </div>
+                            
+                            <div class="post-content">
+                                <h2 class="post-title">Tour văn phòng 360° - Trải nghiệm không gian làm việc xanh</h2>
+                                <p class="post-description">
+                                    🌱 Khám phá văn phòng xanh của Harmony với không gian mở, khu vực thư giãn, phòng gym, 
+                                    và đặc biệt là khu vườn trên sân thượng. Mỗi góc văn phòng đều thể hiện văn hóa 
+                                    "Work-Life Harmony" mà chúng tôi theo đuổi.
+                                </p>
+                            </div>
+                            
+                            <div class="post-actions">
+                                <button class="action-btn">
+                                    <span>😍</span> 856
+                                </button>
+                                <button class="action-btn">
+                                    <span>💬</span> 45
+                                </button>
+                                <button class="action-btn">
+                                    <span>📤</span> Share
+                                </button>
+                                <button class="action-btn">
+                                    <span>🔖</span> Save
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Employee Day in Life Gallery -->
+                        <div class="feed-card">
+                            <div class="card-header">
+                                <div class="company-header">
+                                    <div class="company-avatar">AT</div>
+                                    <div class="company-info">
+                                        <h3>AlphaTech</h3>
+                                        <div class="company-meta">
+                                            <span>1 ngày trước</span>
+                                            <span>•</span>
+                                            <span>📸 Photo Series</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <span class="content-type-badge">👥 Employee Stories</span>
+                            
+                            <div class="post-content">
+                                <h2 class="post-title">"Một ngày làm Frontend Engineer tại AlphaTech" - Chia sẻ từ Minh Tú</h2>
+                            </div>
+                            
+                            <div class="content-gallery">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=300&fit=crop" alt="Morning standup">
+                                <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&h=300&fit=crop" alt="Team collaboration">
+                                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=400&h=300&fit=crop" alt="Lunch break">
+                                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&h=300&fit=crop" alt="Afternoon coding">
+                            </div>
+                            
+                            <div class="post-content">
+                                <p class="post-description">
+                                    "8:30 AM: Daily standup với team ☕ → 10:00 AM: Pair programming session 💻 → 
+                                    12:00 PM: Team lunch tại canteen 🍜 → 2:00 PM: Code review & mentoring juniors 🤝 → 
+                                    4:00 PM: Innovation hour - thử nghiệm công nghệ mới 🚀 → 5:30 PM: Yoga class tại công ty 🧘‍♀️"
+                                </p>
+                                
+                                <div class="testimonial-card">
+                                    <div class="testimonial-header">
+                                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&h=100&fit=crop" alt="Minh Tu" class="testimonial-avatar">
+                                        <div class="testimonial-info">
+                                            <h4>Phạm Minh Tú</h4>
+                                            <div class="testimonial-role">Senior Frontend Engineer • 2 năm tại AlphaTech</div>
+                                        </div>
+                                    </div>
+                                    <div class="testimonial-content">
+                                        "Điều tôi yêu thích nhất ở AlphaTech là văn hóa học hỏi liên tục. Mỗi tuần có Tech Talk, 
+                                        monthly hackathon, và đặc biệt là 20% thời gian để làm side project. Tôi đã phát triển 
+                                        rất nhiều kể từ khi join team!"
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="post-actions">
+                                <button class="action-btn active">
+                                    <span>❤️</span> 2.3K
+                                </button>
+                                <button class="action-btn">
+                                    <span>💬</span> 156
+                                </button>
+                                <button class="action-btn">
+                                    <span>📤</span> Share
+                                </button>
+                                <button class="action-btn active">
+                                    <span>🔖</span> Saved
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Culture Score Showcase -->
+                        <div class="feed-card">
+                            <div class="card-header">
+                                <div class="company-header">
+                                    <div class="company-avatar" style="background: linear-gradient(135deg, #10b981, #34d399)">HI</div>
+                                    <div class="company-info">
+                                        <h3>Harmony Inc.</h3>
+                                        <div class="company-meta">
+                                            <span>2 ngày trước</span>
+                                            <span>•</span>
+                                            <span>📊 Culture Report</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <span class="content-type-badge">🎯 Culture Score 2024</span>
+                            
+                            <div class="culture-showcase">
+                                <h2 class="post-title">Điểm văn hóa doanh nghiệp Q4/2024</h2>
+                                <p style="color: #cccccc; margin-bottom: 1rem;">
+                                    Dựa trên khảo sát từ 200+ nhân viên và đánh giá độc lập
+                                </p>
+                                
+                                <div class="culture-grid">
+                                    <div class="culture-item">
+                                        <div class="culture-score">88</div>
+                                        <div class="culture-label">Khách hàng</div>
+                                    </div>
+                                    <div class="culture-item">
+                                        <div class="culture-score">82</div>
+                                        <div class="culture-label">Teamwork</div>
+                                    </div>
+                                    <div class="culture-item">
+                                        <div class="culture-score">72</div>
+                                        <div class="culture-label">Kỷ luật</div>
+                                    </div>
+                                    <div class="culture-item">
+                                        <div class="culture-score">70</div>
+                                        <div class="culture-label">Tốc độ</div>
+                                    </div>
+                                    <div class="culture-item">
+                                        <div class="culture-score">65</div>
+                                        <div class="culture-label">Minh bạch</div>
+                                    </div>
+                                    <div class="culture-item">
+                                        <div class="culture-score">60</div>
+                                        <div class="culture-label">Đổi mới</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="post-content">
+                                <p class="post-description">
+                                    🏆 Top 3 điểm mạnh: Customer-centric, Teamwork mạnh mẽ, và Văn hóa kỷ luật tốt. 
+                                    Chúng tôi đang tiếp tục cải thiện về Innovation và Transparency trong năm 2025.
+                                </p>
+                                <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                                    Xem báo cáo chi tiết →
+                                </button>
+                            </div>
+                            
+                            <div class="post-actions">
+                                <button class="action-btn">
+                                    <span>👏</span> 567
+                                </button>
+                                <button class="action-btn">
+                                    <span>💬</span> 34
+                                </button>
+                                <button class="action-btn">
+                                    <span>📤</span> Share
+                                </button>
+                                <button class="action-btn">
+                                    <span>🔖</span> Save
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Job Spotlight with Video -->
+                        <div class="feed-card">
+                            <div class="card-header">
+                                <div class="company-header">
+                                    <div class="company-avatar">AT</div>
+                                    <div class="company-info">
+                                        <h3>AlphaTech</h3>
+                                        <div class="company-meta">
+                                            <span>3 ngày trước</span>
+                                            <span>•</span>
+                                            <span>💼 Hot Job</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <span class="content-type-badge">🔥 Đang tuyển gấp</span>
+                            
+                            <div class="job-spotlight">
+                                <div class="job-header-flex">
+                                    <div>
+                                        <div class="job-title-main">Senior Frontend Engineer</div>
+                                        <div class="job-company-name">AlphaTech • Hà Nội</div>
+                                    </div>
+                                    <div class="salary-badge">25-35M</div>
+                                </div>
+                                
+                                <div class="job-tags">
+                                    <span class="job-tag">React/Next.js</span>
+                                    <span class="job-tag">TypeScript</span>
+                                    <span class="job-tag">Remote OK</span>
+                                    <span class="job-tag">Stock Options</span>
+                                </div>
+                                
+                                <div style="margin-top: 1rem;">
+                                    <button class="btn btn-primary" style="width: 100%;" onclick="showJobDetail('frontend-alpha')">
+                                        Xem chi tiết & Ứng tuyển →
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="post-content">
+                                <h3 style="margin-bottom: 1rem">Manager chia sẻ về vị trí này:</h3>
+                                <div class="video-container">
+                                    <div class="video-overlay">
+                                        <div class="play-button">▶️</div>
+                                    </div>
+                                    <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&h=450&fit=crop" alt="Manager Interview">
+                                </div>
+                            </div>
+                            
+                            <div class="post-actions">
+                                <button class="action-btn">
+                                    <span>🚀</span> 234 Applied
+                                </button>
+                                <button class="action-btn">
+                                    <span>💬</span> Q&A
+                                </button>
+                                <button class="action-btn">
+                                    <span>📤</span> Share
+                                </button>
+                                <button class="action-btn">
+                                    <span>🔖</span> Save Job
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modern Sidebar -->
+                    <aside class="sidebar">
+                        <!-- Trending Companies -->
+                        <div class="sidebar-card">
+                            <div class="sidebar-header">
+                                <h3>🔥 Trending Companies</h3>
+                                <a href="#" style="color: var(--primary); font-size: 0.9rem;">View all</a>
+                            </div>
+                            
+                            <div class="trending-list">
+                                <div class="trending-item" onclick="showCompanyProfile('alphatech')">
+                                    <div class="trending-number">1</div>
+                                    <div class="trending-info">
+                                        <div class="trending-company">AlphaTech</div>
+                                        <div class="trending-stat">15.2K views today</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="trending-item" onclick="showCompanyProfile('harmony')">
+                                    <div class="trending-number">2</div>
+                                    <div class="trending-info">
+                                        <div class="trending-company">Harmony Inc.</div>
+                                        <div class="trending-stat">12.8K views today</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="trending-item">
+                                    <div class="trending-number">3</div>
+                                    <div class="trending-info">
+                                        <div class="trending-company">TechCorp</div>
+                                        <div class="trending-stat">9.5K views today</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="trending-item">
+                                    <div class="trending-number">4</div>
+                                    <div class="trending-info">
+                                        <div class="trending-company">Digital X</div>
+                                        <div class="trending-stat">7.2K views today</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hot Skills -->
+                        <div class="sidebar-card">
+                            <div class="sidebar-header">
+                                <h3>💡 Hot Skills 2025</h3>
+                            </div>
+                            
+                            <div class="hashtags">
+                                <span class="hashtag">#AI/ML</span>
+                                <span class="hashtag">#CloudNative</span>
+                                <span class="hashtag">#DataScience</span>
+                                <span class="hashtag">#DevOps</span>
+                                <span class="hashtag">#ProductDesign</span>
+                                <span class="hashtag">#GrowthHacking</span>
+                            </div>
+                        </div>
+
+                        <!-- Quick Apply -->
+                        <div class="sidebar-card" style="background: var(--gradient-primary); border: none;">
+                            <h3 style="margin-bottom: 0.5rem;">🚀 Quick Apply</h3>
+                            <p style="font-size: 0.9rem; margin-bottom: 1rem; opacity: 0.9;">
+                                Upload CV một lần, apply nhiều công ty
+                            </p>
+                            <button class="btn btn-glass" style="width: 100%;">
+                                Upload CV ngay
+                            </button>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </div>
+
+        <!-- Company Profile Page -->
+        <div id="companyPage" class="page" style="display: none;">
+            <div class="main-container">
+                <div class="company-hero">
+                    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1400&h=400&fit=crop" alt="Company Hero" class="company-hero-bg">
+                    <div class="company-hero-overlay">
+                        <div class="company-hero-content">
+                            <div class="company-logo-large" id="companyLogo">AT</div>
+                            <div class="company-hero-info">
+                                <h1 class="company-name-large" id="companyName">AlphaTech</h1>
+                                <p class="company-tagline" id="companyTagline">Building the future with AI-powered solutions</p>
+                                <div class="company-stats-row">
+                                    <div class="stat-block">
+                                        <span class="stat-number">500+</span>
+                                        <span class="stat-label-inline">employees</span>
+                                    </div>
+                                    <div class="stat-block">
+                                        <span class="stat-number">12</span>
+                                        <span class="stat-label-inline">open positions</span>
+                                    </div>
+                                    <div class="stat-block">
+                                        <span class="stat-number">4.8⭐</span>
+                                        <span class="stat-label-inline">culture score</span>
+                                    </div>
+                                </div>
+                                <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                                    <button class="btn btn-primary" onclick="toggleFollow()">
+                                        ➕ Follow Company
+                                    </button>
+                                    <button class="btn btn-glass">
+                                        💬 Message HR
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Navigation -->
+                <div class="tab-nav">
+                    <button class="tab-btn active" onclick="switchTab('overview')">Tổng quan</button>
+                    <button class="tab-btn" onclick="switchTab('culture')">Văn hóa</button>
+                    <button class="tab-btn" onclick="switchTab('videos')">Videos</button>
+                    <button class="tab-btn" onclick="switchTab('employees')">Nhân viên</button>
+                    <button class="tab-btn" onclick="switchTab('jobs')">Tuyển dụng</button>
+                    <button class="tab-btn" onclick="switchTab('benefits')">Phúc lợi</button>
+                </div>
+
+                <!-- Tab Content -->
+                <div id="tabContent">
+                    <!-- Culture Visualization -->
+                    <div class="culture-visualization">
+                        <h2 style="margin-bottom: 1.5rem;">📊 Culture DNA Analysis</h2>
+                        <div class="chart-wrapper">
+                            <canvas id="cultureChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Video Gallery -->
+                    <div class="video-gallery" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+                        <div class="video-card" style="background: var(--dark-card); border-radius: var(--radius); overflow: hidden;">
+                            <div class="video-container" style="height: 200px;">
+                                <div class="video-overlay">
+                                    <div class="play-button">▶️</div>
+                                </div>
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=200&fit=crop" alt="CEO Interview">
+                            </div>
+                            <div style="padding: 1rem;">
+                                <h4>CEO Vision 2025</h4>
+                                <p style="color: var(--gray); font-size: 0.9rem;">15 phút • 2.3K views</p>
+                            </div>
+                        </div>
+
+                        <div class="video-card" style="background: var(--dark-card); border-radius: var(--radius); overflow: hidden;">
+                            <div class="video-container" style="height: 200px;">
+                                <div class="video-overlay">
+                                    <div class="play-button">▶️</div>
+                                </div>
+                                <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=400&h=200&fit=crop" alt="Office Tour">
+                            </div>
+                            <div style="padding: 1rem;">
+                                <h4>Office Tour 360°</h4>
+                                <p style="color: var(--gray); font-size: 0.9rem;">8 phút • 5.1K views</p>
+                            </div>
+                        </div>
+
+                        <div class="video-card" style="background: var(--dark-card); border-radius: var(--radius); overflow: hidden;">
+                            <div class="video-container" style="height: 200px;">
+                                <div class="video-overlay">
+                                    <div class="play-button">▶️</div>
+                                </div>
+                                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&h=200&fit=crop" alt="Team Day">
+                            </div>
+                            <div style="padding: 1rem;">
+                                <h4>A Day with Dev Team</h4>
+                                <p style="color: var(--gray); font-size: 0.9rem;">12 phút • 1.8K views</p>
+                            </div>
+                        </div>
+                    </div><!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkMatch - Nền tảng tuyển dụng thế hệ mới</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff6b35;
+            --primary-dark: #e85a2a;
+            --primary-light: #ff8456;
+            --dark: #0a0a0a;
+            --dark-secondary: #1a1a1a;
+            --dark-card: #141414;
+            --white: #ffffff;
+            --gray: #888888;
+            --gray-light: #f5f5f5;
+            --gray-border: #2a2a2a;
+            --success: #10b981;
+            --gradient-primary: linear-gradient(135deg, #ff6b35 0%, #ff8456 100%);
+            --gradient-dark: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%);
+            --shadow-xl: 0 20px 40px rgba(0,0,0,0.15);
+            --shadow-glow: 0 0 40px rgba(255, 107, 53, 0.3);
+            --radius: 16px;
+            --radius-lg: 24px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #000000;
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 132, 86, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(255, 107, 53, 0.05) 0%, transparent 50%);
+            z-index: -1;
+            animation: floatGradient 20s ease infinite;
+        }
+
+        @keyframes floatGradient {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            33% { transform: scale(1.1) rotate(120deg); }
+            66% { transform: scale(0.95) rotate(240deg); }
+        }
+
+        /* Modern Navigation */
+        .navbar {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gray-border);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 0.75rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            letter-spacing: -0.5px;
+        }
+
+        .logo::before {
+            content: "🚀";
+            font-size: 1.5rem;
+            -webkit-text-fill-color: initial;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1.25rem;
+            border-radius: 100px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover {
+            color: var(--white);
+            background: rgba(255, 107, 53, 0.1);
+        }
+
+        .nav-link.active {
+            color: var(--white);
+            background: var(--gradient-primary);
+        }
+
+        /* Modern Buttons */
+        .btn {
+            padding: 0.75rem 1.75rem;
+            border-radius: 100px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Main Layout */
+        .main-container {
+            max-width: 1400px;
+            margin: 5rem auto 2rem;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            margin-top: 4rem;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--white) 0%, var(--gray) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Story Feed Grid */
+        .stories-container {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding: 1rem 0;
+            margin-bottom: 3rem;
+            scrollbar-width: none;
+        }
+
+        .stories-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .story-card {
+            min-width: 120px;
+            height: 200px;
+            border-radius: var(--radius);
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            flex-shrink: 0;
+        }
+
+        .story-card:hover {
+            transform: scale(1.05);
+        }
+
+        .story-card.add-story {
+            background: var(--gradient-primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+        }
+
+        .story-card img, .story-card video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .story-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            background: var(--gradient-dark);
+        }
+
+        .story-company {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .story-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .story-info {
+            flex: 1;
+        }
+
+        .story-name {
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .story-time {
+            font-size: 0.65rem;
+            color: var(--gray);
+        }
+
+        /* Modern Feed Layout */
+        .feed-layout {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Enhanced Feed Cards */
+        .feed-card {
+            background: var(--dark-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            border: 1px solid var(--gray-border);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .feed-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border-color: rgba(255, 107, 53, 0.3);
+        }
+
+        .card-header {
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .company-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .company-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--white);
+        }
+
+        .company-info h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .company-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        .verified-badge {
+            background: var(--success);
+            color: var(--white);
+            padding: 0.15rem 0.5rem;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .content-type-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem 0.75rem;
+            background: rgba(255, 107, 53, 0.1);
+            color: var(--primary);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0 1.25rem 1rem;
+        }
+
+        /* Video Content */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            background: #000;
+        }
+
+        .video-container video,
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .video-overlay:hover {
+            opacity: 0.8;
+        }
+
+        .play-button {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255, 107, 53, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--white);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Content Gallery */
+        .content-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2px;
+            margin: 1.25rem 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .content-gallery.single {
+            grid-template-columns: 1fr;
+        }
+
+        .content-gallery img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .content-gallery.single img {
+            height: 500px;
+        }
+
+        .content-gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Post Content */
+        .post-content {
+            padding: 0 1.25rem 1rem;
+        }
+
+        .post-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .post-description {
+            color: #cccccc;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .hashtags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .hashtag {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .hashtag:hover {
+            opacity: 0.7;
+        }
+
+        /* Enhanced Actions */
+        .post-actions {
+            display: flex;
+            padding: 0.75rem 1.25rem;
+            border-top: 1px solid var(--gray-border);
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            background: transparent;
+            border: none;
+            color: var(--gray);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 107, 53, 0.1);
+            color: var(--primary);
+        }
+
+        .action-btn.active {
+            color: var(--primary);
+            background: rgba(255, 107, 53, 0.1);
+        }
+
+        .action-btn span {
+            font-size: 1.25rem;
+        }
+
+        /* Culture Showcase Card */
+        .culture-showcase {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(255, 132, 86, 0.05) 100%);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .culture-item {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: var(--radius);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .culture-item:hover {
+            background: rgba(255, 107, 53, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .culture-score {
+            font-size: 2rem;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .culture-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+
+        /* Employee Testimonials */
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--gray-border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .testimonial-info h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .testimonial-role {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .testimonial-content {
+            color: #cccccc;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        /* Modern Job Cards */
+        .job-spotlight {
+            background: linear-gradient(135deg, var(--dark-card) 0%, rgba(255, 107, 53, 0.05) 100%);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .job-spotlight::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-lg);
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.3s;
+        }
+
+        .job-spotlight:hover::before {
+            opacity: 1;
+        }
+
+        .job-spotlight:hover {
+            transform: translateY(-4px);
+            border-color: transparent;
+        }
+
+        .job-header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .job-title-main {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-company-name {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .salary-badge {
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .job-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .job-tag {
+            padding: 0.35rem 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            color: #cccccc;
+        }
+
+        /* Sidebar Modern */
+        .sidebar {
+            position: sticky;
+            top: 80px;
+        }
+
+        .sidebar-card {
+            background: var(--dark-card);
+            border: 1px solid var(--gray-border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+        }
+
+        .sidebar-header h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .trending-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .trending-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .trending-item:hover {
+            background: rgba(255, 107, 53, 0.1);
+            transform: translateX(4px);
+        }
+
+        .trending-number {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            min-width: 30px;
+        }
+
+        .trending-info {
+            flex: 1;
+        }
+
+        .trending-company {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .trending-stat {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* Company Detail Page */
+        .company-hero {
+            position: relative;
+            height: 400px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .company-hero-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .company-hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.9) 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 3rem;
+        }
+
+        .company-hero-content {
+            display: flex;
+            align-items: flex-end;
+            gap: 2rem;
+            width: 100%;
+        }
+
+        .company-logo-large {
+            width: 120px;
+            height: 120px;
+            border-radius: var(--radius-lg);
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .company-hero-info {
+            flex: 1;
+        }
+
+        .company-name-large {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .company-tagline {
+            font-size: 1.25rem;
+            color: #cccccc;
+            margin-bottom: 1.5rem;
+        }
+
+        .company-stats-row {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .stat-block {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label-inline {
+            color: var(--gray);
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--dark-card);
+            padding: 0.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: var(--gray);
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            color: var(--white);
+        }
+
+        .tab-btn.active {
+            background: var(--gradient-primary);
+            color: var(--white);
+        }
+
+        /* Culture Radar Chart Container */
+        .culture-visualization {
+            background: var(--dark-card);
+            border: 1px solid var(--gray-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-wrapper {
+            max-width: 500px;
+            margin: 2rem auto;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--dark-card);
+            border: 1px solid var(--gray-border);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            max-width: 500px;
+            width: 90%;
+            animation: modalSlideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--gray);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--gray-border);
+            border-radius: var(--radius);
+            color: var(--white);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--dark-card);
+            border: 1px solid var(--primary);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-xl);
+            transform: translateX(400px);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            border-color: var(--success);
+        }
+
+        .toast-icon {
+            font-size: 1.25rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .feed-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .company-hero-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .culture-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-menu {
+                display: none;
+            }
+        }
+
+        /* Loading Animation */
+        .pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
